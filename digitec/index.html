@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Digitec — Electronics & Printing in Eldoret</title>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
@@ -20,10 +20,13 @@
 
   <main>
     <section class="hero">
-      <div class="container">
-        <h2>Quality laptops, smart locks, CCTV & printing</h2>
-        <p>Located in Eldoret City — trusted local supplier and service centre.</p>
-        <a class="btn" href="services.html">Explore Services</a>
+      <img id="hero-rotating-image" class="hero-image" src="IMG_2686.JPG" alt="Digitec hero showcase">
+      <div class="hero-overlay">
+        <div class="container">
+          <h2>Quality laptops, smart locks, CCTV & printing</h2>
+          <p>Located in Eldoret City — trusted local supplier and service centre.</p>
+          <a class="btn" href="services.html">Explore Services</a>
+        </div>
       </div>
     </section>
 
@@ -62,5 +65,47 @@
       <p>Digitec — Eldoret City • Phone: +254 797405068 • Email: info@digitec.example</p>
     </div>
   </footer>
+
+  <script>
+    const heroImage = document.getElementById('hero-rotating-image');
+    const availableImages = [
+      'IMG_2686.JPG',
+      'IMG_2690.JPG',
+      'IMG_2691.JPG',
+      'IMG_2692.JPG',
+      'IMG_2693.JPG',
+      'IMG_2694.JPG',
+      'IMG_2695.JPG',
+      'IMG_2696.JPG',
+      'IMG_2697.JPG',
+      'IMG_2698.JPG',
+      'IMG_2699.JPG',
+      'IMG_2700.JPG',
+      'IMG_2701.JPG',
+      'IMG_2702.JPG',
+      'IMG_2704.JPG',
+      'IMG_2705.JPG',
+      'IMG_2706.JPG',
+      'IMG_2707.JPG',
+      'IMG_2752.JPG',
+      'IMG_2753.JPG',
+      'IMG_2759.JPG',
+      'IMG_2760.JPG',
+      'IMG_2761.JPG'
+    ];
+
+    const heroImages = [...availableImages].sort(() => Math.random() - 0.5).slice(0, 10);
+    let heroIndex = 0;
+
+    function rotateHeroImage() {
+      if (!heroImage || heroImages.length === 0) return;
+      heroImage.src = heroImages[heroIndex];
+      heroImage.alt = `Digitec hero showcase ${heroIndex + 1}`;
+      heroIndex = (heroIndex + 1) % heroImages.length;
+    }
+
+    rotateHeroImage();
+    setInterval(rotateHeroImage, 10000);
+  </script>
 </body>
 </html>
